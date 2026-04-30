@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SGE - FATEC Atibaia</title>
+    <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <style>
+        body { margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, sans-serif; background-color: #fff; }
+        * { box-sizing: border-box; }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const COLORS = {
+            fatecRed: '#b11116',
+            darkGrey: '#333',
+            lightGrey: '#f4f4f4',
+            white: '#ffffff'
+        };
+
+        const App = () => {
+            const styles = {
+                header: {
+                    padding: '15px 8%',
+                    display: 'flex',
+                    justifyContent: 'space-between',
+                    alignItems: 'center',
+                    borderBottom: `3px solid ${COLORS.fatecRed}`,
+                    boxShadow: '0 2px 5px rgba(0,0,0,0.1)'
+                },
+                logo: {
+                    fontSize: '26px',
+                    fontWeight: '800',
+                    color: COLORS.darkGrey,
+                    letterSpacing: '-1px'
+                },
+                hero: {
+                    padding: '100px 8%',
+                    textAlign: 'center',
+                    backgroundColor: COLORS.lightGrey,
+                    borderBottom: '1px solid #ddd'
+                },
+                footer: {
+                    padding: '60px 8% 20px 8%',
+                    backgroundColor: COLORS.white
+                },
+                newsletter: {
+                    display: 'flex',
+                    justifyContent: 'space-between',
+                    alignItems: 'center',
+                    marginBottom: '40px',
+                    flexWrap: 'wrap'
+                },
+                input: {
+                    padding: '12px 15px',
+                    border: '1px solid #ccc',
+                    borderRadius: '4px 0 0 4px',
+                    width: '300px',
+                    outline: 'none'
+                },
+                button: {
+                    padding: '12px 25px',
+                    backgroundColor: COLORS.fatecRed,
+                    color: 'white',
+                    border: 'none',
+                    borderRadius: '0 4px 4px 0',
+                    cursor: 'pointer',
+                    fontWeight: 'bold'
+                },
+                linkGrid: {
+                    display: 'grid',
+                    gridTemplateColumns: 'repeat(4, 1fr)', // Ajustado para 4 colunas iguais
+                    gap: '30px',
+                    borderTop: '1px solid #eee',
+                    paddingTop: '40px'
+                }
+            };
+
+            return (
+                <div>
+                    {/* Header */}
+                    <header style={styles.header}>
+                        <div style={styles.logo}>
+                            SGE - <span style={{color: COLORS.fatecRed}}>FATEC</span>
+                        </div>
+                        <nav style={{display: 'flex', gap: '25px', fontWeight: '600', fontSize: '14px'}}>
+                            <span style={{cursor: 'pointer'}}>VAGAS</span>
+                            <span style={{cursor: 'pointer'}}>DOCUMENTAÇÃO</span>
+                            <span style={{color: COLORS.fatecRed, cursor: 'pointer'}}>SAIR</span>
+                        </nav>
+                    </header>
+
+                    {/* Conteúdo Principal */}
+                    <main style={styles.hero}>
+                        <h1 style={{fontSize: '48px', color: COLORS.darkGrey, margin: '0 0 10px 0'}}>SGE - FATEC</h1>
+                        <h2 style={{fontSize: '20px', color: '#666', fontWeight: '400', marginBottom: '30px'}}>
+                            Sistema de Gestão de Estágios • Fatec Atibaia
+                        </h2>
+                        <button style={{...styles.button, borderRadius: '4px', fontSize: '16px', padding: '15px 40px'}}>
+                            Acessar meu Painel
+                        </button>
+                    </main>
+
+                    {/* Footer */}
+                    <footer style={styles.footer}>
+                        <div style={styles.newsletter}>
+                            <div>
+                                <h3 style={{color: COLORS.fatecRed, margin: '0 0 5px 0', fontSize: '24px'}}>Assine nosso boletim</h3>
+                                <p style={{margin: 0, color: '#777'}}>Fique por dentro das últimas novidades do SGE - FATEC</p>
+                            </div>
+                            <div style={{display: 'flex', marginTop: '10px'}}>
+                                <input type="email" placeholder="Digite seu email" style={styles.input} />
+                                <button style={styles.button}>Enviar</button>
+                            </div>
+                        </div>
+
+                        {/* Grid de Links sem a coluna de Logo */}
+                        <div style={styles.linkGrid}>
+                            <div>
+                                <div style={{fontWeight: 'bold', marginBottom: '15px', color: '#444'}}>Navegação</div>
+                                <ul style={{listStyle: 'none', padding: 0, fontSize: '14px', color: '#666', lineHeight: '2.2'}}>
+                                    <li style={{cursor: 'pointer'}}>Início</li>
+                                    <li style={{cursor: 'pointer'}}>Vagas Abertas</li>
+                                    <li style={{cursor: 'pointer'}}>Minhas Inscrições</li>
+                                </ul>
+                            </div>
+
+                            <div>
+                                <div style={{fontWeight: 'bold', marginBottom: '15px', color: '#444'}}>Recursos</div>
+                                <ul style={{listStyle: 'none', padding: 0, fontSize: '14px', color: '#666', lineHeight: '2.2'}}>
+                                    <li style={{cursor: 'pointer'}}>Modelos de Relatório</li>
+                                    <li style={{cursor: 'pointer'}}>Suporte Técnico</li>
+                                    <li style={{cursor: 'pointer'}}>FAQ</li>
+                                </ul>
+                            </div>
+
+                            <div>
+                                <div style={{fontWeight: 'bold', marginBottom: '15px', color: '#444'}}>Institucional</div>
+                                <ul style={{listStyle: 'none', padding: 0, fontSize: '14px', color: '#666', lineHeight: '2.2'}}>
+                                    <li style={{cursor: 'pointer'}}>Sobre a Fatec</li>
+                                    <li style={{cursor: 'pointer'}}>Parceiros</li>
+                                    <li style={{cursor: 'pointer'}}>Regulamento</li>
+                                </ul>
+                            </div>
+
+                            <div>
+                                <div style={{fontWeight: 'bold', marginBottom: '15px', color: '#444'}}>Social</div>
+                                <ul style={{listStyle: 'none', padding: 0, fontSize: '14px', color: '#666', lineHeight: '2.2'}}>
+                                    <li style={{cursor: 'pointer'}}>LinkedIn</li>
+                                    <li style={{cursor: 'pointer'}}>Instagram</li>
+                                    <li style={{cursor: 'pointer'}}>Facebook</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div style={{marginTop: '50px', paddingTop: '20px', borderTop: '1px solid #eee', display: 'flex', justifyContent: 'space-between', fontSize: '12px', color: '#999'}}>
+                            <div>© 2026 SGE - FATEC Atibaia. Todos os direitos reservados.</div>
+                            <div style={{display: 'flex', gap: '20px'}}>
+                                <span>Privacidade</span>
+                                <span>Termos de Uso</span>
+                            </div>
+                        </div>
+                    </footer>
+                </div>
+            );
+        };
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
